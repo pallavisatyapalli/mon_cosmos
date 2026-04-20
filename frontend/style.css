@@ -1,0 +1,50 @@
+* {
+  font-family: 'Gowun Dodum', sans-serif;
+}
+
+.mytitle {
+  width: 100%;
+  height: 1100px;
+  background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url('https://metro.co.uk/wp-content/uploads/2020/02/PRI_142774281.jpg?quality=90&strip=all&w=646');
+  background-position: center;
+  background-size: cover;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.tagline {
+  font-size: 1.2rem;
+  margin-top: 10px;
+  color: #e0d4ff;
+  font-style: italic;
+  text-align: center;
+}
+
+.mycards,
+.mypost {
+  margin: 20px auto 0;
+  width: 95%;
+  max-width: 500px;
+}
+
+.mypost {
+  padding: 20px;
+  box-shadow: 0px 0px 3px gray;
+}
+body, html {
+  height: 100%;
+  overflow: hidden; /* disables scrolling */
+}
+
+.mytitle {
+  height: 100vh; /* uses full viewport height */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}

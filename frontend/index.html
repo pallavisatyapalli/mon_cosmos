@@ -1,0 +1,241 @@
+<!--<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>BTS Fan_page!!!</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Gowun Dodum', sans-serif; }
+        .mytitle {
+            width: 100%; height: 1100px;
+            background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+            url('https://metro.co.uk/wp-content/uploads/2020/02/PRI_142774281.jpg?quality=90&strip=all&w=646');
+            background-position: center; background-size: cover; color: white;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+        .mycards, .mypost {
+            margin: 20px auto 0; width: 95%; max-width: 500px;
+        }
+        .mypost { padding: 20px; box-shadow: 0px 0px 3px gray; }
+    </style>
+</head>
+<body>
+<div class="mytitle"><h1><i>Purple Reign</i></h1></div>
+<p>Where ARMY Hearts Speak Loudest</p>
+<div class="mypost">
+    <div class="form-floating mb-3">
+        <input type="text" class="form-control" id="nickname" placeholder="Nickname">
+        <label for="nickname">Name</label>
+    </div>
+    <div class="form-floating">
+        <textarea class="form-control" placeholder="Fan Message" id="fanmessage" style="height: 100px"></textarea>
+        <label for="fanmessage">Message</label>
+    </div>
+    <div class="mybtns mt-3">
+        <button id="submitBtn" type="button" class="btn btn-dark">Leave a message</button>
+    </div>
+</div>
+<div class="mycards" id="messages-container"></div>
+<script>
+document.getElementById('submitBtn').addEventListener('click', async () => {
+    const nickname = document.getElementById('nickname').value.trim();
+    const message = document.getElementById('fanmessage').value.trim();
+    if (!nickname || !message) {
+        alert('Please fill both fields!');
+        return;
+    }
+    const res = await fetch('http://localhost:5000/api/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nickname, message })
+    });
+    if (res.ok) {
+        alert('Message submitted!');
+        location.reload();
+    } else {
+        alert('Error submitting message!');
+    }
+});
+window.onload = async () => {
+    const res = await fetch('http://localhost:5000/api/messages');
+    const messages = await res.json();
+    const container = document.getElementById('messages-container');
+    messages.forEach(msg => {
+        const card = `<div class="card-body">
+            <blockquote class="blockquote mb-0">
+                <p>${msg.message}</p>
+                <footer class="blockquote-footer">${msg.nickname}</footer>
+            </blockquote>
+        </div>`;
+        container.innerHTML += card;
+    });
+};
+</script>
+</body>
+</html>-->
+
+<!--<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Purple Reign</title>
+
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
+
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="mytitle">
+    <h1><i>Purple-Verse</i></h1>
+    <p class="tagline">Where people reign in purple.</p>
+  </div>
+
+  <div class="mypost">
+    <div class="form-floating mb-3">
+      <input type="text" class="form-control" id="nickname" placeholder="Nickname">
+      <label for="nickname">Name</label>
+    </div>
+    <div class="form-floating">
+      <textarea class="form-control" placeholder="Fan Message" id="fanmessage" style="height: 100px"></textarea>
+      <label for="fanmessage">Message</label>
+    </div>
+    <div class="mybtns mt-3">
+      <button id="submitBtn" type="button" class="btn btn-dark">Leave a message</button>
+    </div>
+  </div>
+
+  <div class="mycards" id="messages-container"></div>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>-->
+
+
+<!--
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Purple-Verse</title>
+
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="index.html">Purple-Verse</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarContent">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="messages.html">Messages</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="signup.html">Sign Up</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+
+  <div class="mytitle">
+    <h1><i>Purple-Verse</i></h1>
+    <p class="tagline">Where people reign in purple.</p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Purple-Verse</title>
+
+  <!-- Bootstrap & Fonts -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
+
+  <style>
+    * { font-family: 'Gowun Dodum', sans-serif; }
+
+    body, html {
+      margin: 0;
+      padding: 0;
+    }
+
+    .mytitle {
+      height: 100vh;
+      width: 100%;
+      background-image: linear-gradient(0deg, rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+        url('https://metro.co.uk/wp-content/uploads/2020/02/PRI_142774281.jpg?quality=90&strip=all&w=646');
+      background-position: center center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+    }
+
+    .tagline {
+      font-size: 1.5rem;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🧭 Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="index.html">Purple-Verse</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarContent">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="messages.html">Messages</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="signup.html">Sign Up</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 🎨 Title Section -->
+  <div class="mytitle">
+    <h1><i>Purple-Verse</i></h1>
+    <p class="tagline">Where people reign in purple.</p>
+  </div>
+
+  <!-- Bootstrap Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

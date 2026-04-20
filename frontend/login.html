@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Purple-Verse Login</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container mt-5 mb-5">
+    <div class="card shadow" style="max-width: 500px; margin: auto;">
+      <div class="card-body">
+        <h2 class="text-center mb-4">Welcome to Purple-Verse</h2>
+        
+        <form id="loginForm">
+          <div class="mb-3">
+            <label for="email" class="form-label">Email address</label>
+            <input type="email" class="form-control" id="email" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="nickname" class="form-label">Nickname</label>
+            <input type="text" class="form-control" id="nickname" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" class="form-control" id="password" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="armyLevel" class="form-label">ARMY Badge</label>
+            <select class="form-select" id="armyLevel">
+              <option selected disabled>Choose your ARMY Level</option>
+              <option>Newbie</option>
+              <option>Bias Devotee</option>
+              <option>OT7 Loyalist</option>
+              <option>Concert Veteran</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-dark w-100">Sign Up</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
